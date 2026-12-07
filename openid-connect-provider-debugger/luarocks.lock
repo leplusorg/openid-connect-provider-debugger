@@ -3,8 +3,8 @@ return {
       ["lua-ffi-zlib"] = "0.6-0",
       ["lua-resty-http"] = "0.18.0-0",
       ["lua-resty-jwt"] = "0.4.0-1",
-      ["lua-resty-openidc"] = "1.9.3-1",
-      ["lua-resty-openssl"] = "1.9.0-1",
-      ["lua-resty-session"] = "4.2.0-1"
+      ["lua-resty-openidc"] = "1.9.4-1",
+      ["lua-resty-openssl"] = "1.10.0-1",
+      ["lua-resty-session"] = "4.5.0-1"
    },
 }
