@@ -29,10 +29,21 @@ jobs:
           rc=0
           \sudo apt install -y luarocks
           while IFS=' ' read -r package current_version ; do
-            latest_version="$(\luarocks search "${package}" --porcelain | \awk -F'\t' -v pkg="${package}" '$1 == pkg {print $2}' | \sort -Vr | \head -n 1)"
+            latest_version="$(\luarocks search "${package}" --porcelain | \awk -F'\t' -v pkg="${package}" '$1 == pkg && $2 ~ /^[0-9]/ {print $2}' | \sort -Vr | \head -n 1)"
             if [ "${current_version}" != "${latest_version}" ]; then
               echo "${package} ${current_version} -> ${latest_version}"
               rc=$((rc+1))
             fi
-          done < <(\lua -e 'local t = dofile("luarocks.lock"); for package, version in pairs(t.dependencies) do print(package .. " " .. version) end')
+          # Only check the main libraries (the dependencies declared in the
+          # rockspec): the other pinned rocks are bounded by their constraints
+          done < <(\lua -e '
+            local lock = dofile("luarocks.lock").dependencies
+            local path, spec = "openid-connect-provider-debugger-0.0.0-1.rockspec", {}
+            local chunk = assert(setfenv and loadfile(path) or loadfile(path, "t", spec))
+            if setfenv then setfenv(chunk, spec) end
+            chunk()
+            for _, dep in ipairs(spec.dependencies) do
+              local package = dep:match("^%s*([^%s<>=~!,]+)"):match("[^/]+$")
+              print(package .. " " .. assert(lock[package], package .. " is not pinned"))
+            end')
           exit ${rc}
