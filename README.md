@@ -8,11 +8,11 @@ browser, it provides a full picture of the OP's behavior to help
 understand and troubleshoot the OIDC flow.
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](openid-connect-provider-debugger/Dockerfile)
-[![Docker Build](https://github.com/leplusorg/openid-connect-provider-debugger/workflows/Docker/badge.svg)](https://github.com/leplusorg/openid-connect-provider-debugger/actions?query=workflow:"Docker")
+[![Docker Build](https://github.com/leplusorg/openid-connect-provider-debugger/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/openid-connect-provider-debugger/actions?query=workflow:"Docker"+branch:main)
 [![Docker Stars](https://img.shields.io/docker/stars/leplusorg/openid-connect-provider-debugger)](https://hub.docker.com/r/leplusorg/openid-connect-provider-debugger)
 [![Docker Pulls](https://img.shields.io/docker/pulls/leplusorg/openid-connect-provider-debugger)](https://hub.docker.com/r/leplusorg/openid-connect-provider-debugger)
 [![Docker Version](https://img.shields.io/github/v/release/leplusorg/openid-connect-provider-debugger?sort=semver)](https://hub.docker.com/r/leplusorg/openid-connect-provider-debugger)
-[![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/10077/badge)](https://bestpractices.coreinfrastructure.org/projects/10077)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/10077/badge)](https://www.bestpractices.dev/projects/10077)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/leplusorg/openid-connect-provider-debugger/badge)](https://securityscorecards.dev/viewer/?uri=github.com/leplusorg/openid-connect-provider-debugger)
 
 ## Run
