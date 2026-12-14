@@ -1,4 +1,4 @@
-FROM openresty/openresty:1.31.9.1-1-alpine-fat@sha256:525a55b24a31ac0e523d92e01beb1f9229161ea9b564a3ea18997c3431fffb61
+FROM openresty/openresty:1.31.9.1-2-alpine-fat@sha256:b261b945bfd1dd006ea0c2a996653d00d5d43bbc0feefd6e3e87ea700e838f4d
 
 ARG USER_NAME=openresty
 ARG USER_HOME=/home/openresty
