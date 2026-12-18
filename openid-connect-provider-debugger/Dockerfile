@@ -13,7 +13,7 @@ COPY nginx.conf.patch /usr/local/openresty/nginx/conf/
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache \
-    curl=8.23.0-r0 \
+    curl=8.24.0-r0 \
     patch=2.8.1-r0 \
     && apk cache --no-cache clean \
     && rm -rf /var/cache/apk/*
